@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-LEARN FRONT | Assessment Portal</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/data.js" defer></script>
+    <script src="js/app.js" defer></script>
+</head>
+<body data-page="landing" data-root=".">
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="index.html" class="brand">
+                <span class="brand-mark">EL</span>
+                <span>E-LEARN FRONT</span>
+            </a>
+            <nav class="header-nav">
+                <a href="about.html">About Us</a>
+                <a href="contact.html">Contact Us</a>
+                <a href="admin-login.html">Admin Login</a>
+            </nav>
+            <div class="header-actions">
+                <a class="button" href="register.html">Student Register</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="page-shell">
+        <section class="page-section">
+            <div class="stack-lg">
+                <article class="hero-card stack-lg">
+                    <span class="eyebrow">Assessment Portal</span>
+                    <div class="stack-md">
+                        <h1 class="title-xl">E-LEARN FRONT</h1>
+                        <p class="lead">Academic assessment portal for course-wise subject tests, student access, and administrative control.</p>
+                    </div>
+                    <div class="stats-row">
+                        <div class="stat-block">
+                            <span class="stat-value" id="landingCourseCount">0</span>
+                            <span class="stat-label">Programs</span>
+                        </div>
+                        <div class="stat-block">
+                            <span class="stat-value" id="landingSubjectCount">0</span>
+                            <span class="stat-label">Subjects</span>
+                        </div>
+                        <div class="stat-block">
+                            <span class="stat-value" id="landingQuestionCount">0</span>
+                            <span class="stat-label">Question Bank</span>
+                        </div>
+                    </div>
+                    <div class="inline-actions">
+                        <a class="button" href="register.html">Student Register</a>
+                        <a class="ghost-button" href="#course-preview">Explore Courses</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="page-section" id="course-preview">
+            <div class="panel stack-lg">
+                <div class="divider-label">Course Navigator</div>
+                <div id="landingCourseGrid" class="subject-grid"></div>
+            </div>
+        </section>
+
+        <section class="page-section">
+            <div class="grid-3">
+                <article class="resource-card stack-sm">
+                    <span class="eyebrow">Secure Test</span>
+                    <h2 class="title-md">Timed assessment</h2>
+                    <p class="muted">Single-question navigation with timer-based submission and exam-state tracking.</p>
+                </article>
+                <article class="resource-card stack-sm">
+                    <span class="eyebrow">Results</span>
+                    <h2 class="title-md">Immediate evaluation</h2>
+                    <p class="muted">Score summary, answer review, ranking, and subject-wise performance analysis.</p>
+                </article>
+                <article class="resource-card stack-sm">
+                    <span class="eyebrow">Administration</span>
+                    <h2 class="title-md">Central control</h2>
+                    <p class="muted">Manage questions, student records, approvals, reports, and support requests from one panel.</p>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-inner">
+            <div>
+                <strong>E-LEARN FRONT</strong>
+                <div class="muted">Academic assessment portal.</div>
+            </div>
+            <div class="header-nav">
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+                <a href="admin-login.html">Admin</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

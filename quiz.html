@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assessment Window | E-LEARN FRONT</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/data.js" defer></script>
+    <script src="js/app.js" defer></script>
+</head>
+<body data-page="quiz" data-root=".">
+    <div class="quiz-shell">
+        <div class="quiz-topbar">
+            <a href="dashboard.html" class="brand">
+                <span class="brand-mark">EL</span>
+                <span>E-LEARN FRONT</span>
+            </a>
+            <div class="header-actions">
+                <div class="timer-badge">30 Minute Timer: <strong id="quizTimerValue">30:00</strong></div>
+                <div class="warning-badge">Tab Warnings: <strong id="quizWarningValue">0/2</strong></div>
+                <div class="warning-badge">Answered: <strong id="quizAnsweredValue">0/10</strong></div>
+                <button class="ghost-button" type="button" data-action="logout-student" data-auth-role="student">Logout</button>
+            </div>
+        </div>
+
+        <section id="quizInstructionPanel" class="quiz-panel stack-lg">
+            <span class="eyebrow">Test Instructions</span>
+            <h1 class="title-lg"><span id="quizCourseTitle">Course</span> - <span id="quizSubjectTitle">Subject</span></h1>
+            <p class="lead" id="quizSubjectOverview"></p>
+            <div id="difficultyGuide" class="grid-3"></div>
+            <ul class="instruction-list" id="quizInstructionList"></ul>
+            <div class="inline-actions">
+                <button class="button" id="launchQuizButton" type="button">Start Secure Quiz</button>
+                <a class="ghost-button" href="dashboard.html">Back to Dashboard</a>
+            </div>
+        </section>
+
+        <section id="quizWorkspace" class="quiz-layout is-hidden">
+            <aside class="quiz-panel stack-lg">
+                <div class="stack-sm">
+                    <span class="eyebrow">Question Navigator</span>
+                    <p class="muted">Red circles are not attempted. Green circles are attempted.</p>
+                </div>
+                <div id="questionPalette" class="question-palette"></div>
+                <div class="split-line"></div>
+                <div class="stack-sm">
+                    <span class="eyebrow">Live Progress</span>
+                    <div class="progress-track">
+                        <div class="progress-fill" id="quizProgressFill"></div>
+                    </div>
+                    <p class="muted" id="quizProgressText">0 of 10 answered (0% complete)</p>
+                </div>
+                <div id="difficultyAttemptBreakdown" class="grid-3"></div>
+                <button class="ghost-button button-block" id="jumpUnanswered" type="button">Jump To First Unanswered</button>
+                <div class="split-line"></div>
+                <ul class="legend-list">
+                    <li>Use Previous and Next to move one question at a time.</li>
+                    <li>Stay on this tab to avoid warnings and auto-submit.</li>
+                    <li>Press Submit whenever you are ready for instant results.</li>
+                </ul>
+            </aside>
+
+            <section class="quiz-panel question-card">
+                <span class="eyebrow" id="questionCounter">Question 1 of 10</span>
+                <div class="detail-row">
+                    <span class="difficulty-pill" id="questionDifficulty">Easy Level</span>
+                    <span class="muted" id="questionDifficultyNote"></span>
+                </div>
+                <h2 class="title-md" id="questionPrompt">Question text will appear here.</h2>
+                <div id="optionGrid" class="option-grid"></div>
+                <div class="card-actions">
+                    <button class="ghost-button" id="quizPrevious" type="button">Previous</button>
+                    <button class="ghost-button" id="quizNext" type="button">Next</button>
+                    <button class="ghost-button" id="clearResponse" type="button">Clear Response</button>
+                    <button class="button" id="quizSubmit" type="button">Submit Quiz</button>
+                </div>
+            </section>
+        </section>
+    </div>
+
+    <div id="countdownOverlay" class="countdown-overlay is-hidden">
+        <div class="countdown-box stack-md">
+            <span class="eyebrow">Quiz Starts In</span>
+            <div class="countdown-number" id="countdownNumber">10</div>
+            <p class="muted">Please stay on this page. The secure quiz will begin automatically after the countdown.</p>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-inner">
+                    <div>
+                        <strong>E-LEARN FRONT</strong>
+                <div class="muted">Secure assessment window.</div>
+                    </div>
+            <div class="header-nav">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="contact.html">Contact</a>
+                <a href="about.html">About</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

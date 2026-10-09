@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Login | E-LEARN FRONT</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/data.js" defer></script>
+    <script src="js/app.js" defer></script>
+</head>
+<body data-page="student-login" data-root=".">
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="index.html" class="brand">
+                <span class="brand-mark">EL</span>
+                <span>E-LEARN FRONT</span>
+            </a>
+            <nav class="header-nav">
+                <a href="register.html">Register</a>
+                <a href="about.html">About Us</a>
+                <a href="contact.html">Contact Us</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="page-shell">
+        <section class="page-section auth-layout">
+            <article class="hero-card stack-lg">
+                <span class="eyebrow">Student Portal</span>
+                <h1 class="title-lg">Sign in to continue to your dashboard.</h1>
+                <p class="lead">Use your registered credentials to access scheduled tests, results, and student services.</p>
+                <ul class="feature-list">
+                    <li>Course-wise subject assessments.</li>
+                    <li>Instant result and analysis.</li>
+                    <li>Reschedule and support request access.</li>
+                </ul>
+                <div class="inline-actions">
+                    <a class="ghost-button" href="register.html">Create New Account</a>
+                    <a class="ghost-button" href="admin-login.html">Admin Login</a>
+                </div>
+            </article>
+
+            <article class="auth-card stack-md">
+                <span class="eyebrow">Student Login</span>
+                <form id="studentLoginForm">
+                    <label class="form-label">Email
+                        <input class="form-input" id="studentLoginEmail" type="email" placeholder="student@example.com" required>
+                    </label>
+                    <label class="form-label">Password
+                        <input class="form-input" id="studentLoginPassword" type="password" placeholder="Enter password" required>
+                    </label>
+                    <button class="button button-block" type="submit">Open Student Dashboard</button>
+                </form>
+                <div id="studentLoginMessage" class="message-box is-hidden"></div>
+                <p class="form-note">Use the email address and password linked to your student account.</p>
+            </article>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-inner">
+            <div>
+                <strong>E-LEARN FRONT</strong>
+                <div class="muted">Student assessment access.</div>
+            </div>
+            <div class="header-nav">
+                <a href="register.html">Register</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

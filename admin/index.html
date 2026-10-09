@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | E-LEARN FRONT</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="../js/data.js" defer></script>
+    <script src="../js/app.js" defer></script>
+</head>
+<body data-page="admin-dashboard" data-root="..">
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="../index.html" class="brand">
+                <span class="brand-mark">EL</span>
+                <span>E-LEARN FRONT</span>
+            </a>
+            <nav class="header-nav">
+                <a href="../index.html">Home</a>
+                <a href="../contact.html">Contact</a>
+                <a href="../about.html">About</a>
+            </nav>
+            <div class="header-actions">
+                <button class="ghost-button" type="button" data-action="logout-admin" data-auth-role="admin">Logout</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="page-shell">
+        <section class="page-section">
+            <div class="panel stack-lg">
+                <span class="eyebrow">Admin Dashboard</span>
+                <h1 class="title-lg">Welcome, <span id="adminName">Admin</span>.</h1>
+                <p class="lead">Manage students, question bank activity, test records, requests, and reports from this control panel.</p>
+                <div id="adminMetrics" class="metric-grid"></div>
+            </div>
+        </section>
+
+        <section class="page-section admin-layout">
+            <div class="panel stack-lg">
+                <div class="divider-label">Overall Leaderboard</div>
+                <div id="adminLeaderboard" class="leaderboard-list"></div>
+            </div>
+        </section>
+
+        <section class="page-section">
+            <div class="two-column">
+                <div class="table-card stack-lg">
+                    <div class="stack-sm">
+                        <span class="eyebrow">Question Bank Control</span>
+                        <h2 class="title-md">Add, edit, and delete questions for every available subject.</h2>
+                        <p class="muted">Maintain a deeper subject bank so each attempt can draw a fresh random paper with balanced Easy, Moderate, and Hard questions.</p>
+                    </div>
+
+                    <div class="field-grid">
+                        <label class="form-label">Course
+                            <select class="form-select" id="questionCourseFilter"></select>
+                        </label>
+                        <label class="form-label">Subject
+                            <select class="form-select" id="questionSubjectFilter"></select>
+                        </label>
+                    </div>
+
+                    <div id="questionCoverageMetrics" class="metric-grid"></div>
+
+                    <form id="questionForm">
+                        <input id="questionId" type="hidden">
+                        <div class="field-grid">
+                            <label class="form-label">Difficulty
+                                <select class="form-select" id="questionDifficulty">
+                                    <option value="Easy">Easy</option>
+                                    <option value="Moderate">Moderate</option>
+                                    <option value="Hard">Hard</option>
+                                </select>
+                            </label>
+                            <label class="form-label">Correct Option
+                                <select class="form-select" id="questionCorrectOption">
+                                    <option value="A">Option A</option>
+                                    <option value="B">Option B</option>
+                                    <option value="C">Option C</option>
+                                    <option value="D">Option D</option>
+                                </select>
+                            </label>
+                        </div>
+
+                        <label class="form-label">Full Question Sentence
+                            <textarea class="form-textarea" id="questionPrompt" placeholder="Write a meaningful question in full sentence form."></textarea>
+                        </label>
+
+                        <div class="field-grid">
+                            <label class="form-label">Option A
+                                <input class="form-input" id="questionOptionA" type="text" placeholder="Write option A">
+                            </label>
+                            <label class="form-label">Option B
+                                <input class="form-input" id="questionOptionB" type="text" placeholder="Write option B">
+                            </label>
+                            <label class="form-label">Option C
+                                <input class="form-input" id="questionOptionC" type="text" placeholder="Write option C">
+                            </label>
+                            <label class="form-label">Option D
+                                <input class="form-input" id="questionOptionD" type="text" placeholder="Write option D">
+                            </label>
+                        </div>
+
+                        <label class="form-label">Explanation For Wrong Answer Review
+                            <textarea class="form-textarea" id="questionExplanation" placeholder="Keep the explanation crisp and within about two lines."></textarea>
+                        </label>
+
+                        <div class="inline-actions">
+                            <button class="button" type="submit">Save Question</button>
+                            <button class="ghost-button" type="button" id="questionResetButton">Clear Editor</button>
+                        </div>
+                    </form>
+                    <div id="questionFormMessage" class="message-box is-hidden"></div>
+                </div>
+
+                <div class="table-card stack-lg">
+                    <div class="divider-label">Questions For Selected Subject</div>
+                    <div id="questionList" class="stack-md"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="page-section admin-layout">
+            <div class="table-card stack-lg">
+                <div class="divider-label">Reschedule Approvals</div>
+                <div class="table-wrapper">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Student</th>
+                                <th>Subject</th>
+                                <th>Requested Slot</th>
+                                <th>Reason</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminRescheduleBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section class="page-section admin-layout">
+            <div class="table-card stack-lg">
+                <div class="divider-label">Help Box Queue</div>
+                <div class="table-wrapper">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Student</th>
+                                <th>Category</th>
+                                <th>Query</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminHelpBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section class="page-section admin-layout">
+            <div class="table-card stack-lg">
+                <div class="divider-label">Student Report Analysis</div>
+                <div class="table-wrapper">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Student</th>
+                                <th>Course</th>
+                                <th>Attempts</th>
+                                <th>Average</th>
+                                <th>Best Subject</th>
+                                <th>Weak Subject</th>
+                                <th>Latest Performance</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminReportBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section class="page-section">
+            <div class="two-column">
+                <div class="table-card stack-lg">
+                    <div class="divider-label">Registered Students</div>
+                    <div class="table-wrapper">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Course</th>
+                                    <th>Registered</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminStudentBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="table-card stack-lg">
+                    <div class="divider-label">Recent Quiz Attempts</div>
+                    <div class="table-wrapper">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Student</th>
+                                    <th>Subject</th>
+                                    <th>Score</th>
+                                    <th>Percentage</th>
+                                    <th>Submitted</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminRecentAttemptsBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="page-section admin-layout">
+            <div class="table-card stack-lg">
+                <div class="divider-label">Contact Messages</div>
+                <div class="table-wrapper">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Message</th>
+                                <th>Received</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminContactBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-inner">
+            <div>
+                <strong>E-LEARN FRONT</strong>
+                <div class="muted">Administrator control panel.</div>
+            </div>
+            <div class="header-nav">
+                <a href="../index.html">Home</a>
+                <a href="../contact.html">Contact</a>
+                <a href="../about.html">About</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | E-LEARN FRONT</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/data.js" defer></script>
+    <script src="js/app.js" defer></script>
+</head>
+<body data-page="contact" data-root=".">
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="index.html" class="brand">
+                <span class="brand-mark">EL</span>
+                <span>E-LEARN FRONT</span>
+            </a>
+            <nav class="header-nav">
+                <a href="about.html">About Us</a>
+                <a href="login.html">Student Login</a>
+                <a href="admin-login.html">Admin Login</a>
+            </nav>
+            <div class="header-actions">
+                <button class="ghost-button" type="button" data-action="logout-student" data-auth-role="student">Logout</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="page-shell">
+        <section class="page-section contact-layout">
+            <article class="hero-card stack-lg">
+                <span class="eyebrow">Contact Us</span>
+                <h1 class="title-lg">Get in touch with the E-LEARN FRONT team.</h1>
+                <p class="lead">Use this form for general communication, support queries, or administrative contact. The portal currently covers <strong id="contactCourseCount">0</strong> programs.</p>
+                <div class="grid-3">
+                    <div class="mini-stat">
+                        <strong>Email</strong>
+                        <span class="muted">support@elearnfront.local</span>
+                    </div>
+                    <div class="mini-stat">
+                        <strong>Support Hours</strong>
+                        <span class="muted">Monday to Saturday, 9 AM to 6 PM</span>
+                    </div>
+                    <div class="mini-stat">
+                        <strong>Response</strong>
+                        <span class="muted">Queries are tracked in the platform and reviewed regularly.</span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="auth-card stack-md">
+                <span class="eyebrow">Send Message</span>
+                <form id="contactForm">
+                    <label class="form-label">Your Name
+                        <input class="form-input" id="contactName" type="text" placeholder="Enter your name">
+                    </label>
+                    <label class="form-label">Email Address
+                        <input class="form-input" id="contactEmail" type="email" placeholder="Enter your email">
+                    </label>
+                    <label class="form-label">Message
+                        <textarea class="form-textarea" id="contactMessage" placeholder="Write your question or feedback."></textarea>
+                    </label>
+                    <button class="button button-block" type="submit">Send Contact Message</button>
+                </form>
+                <div id="contactFormMessage" class="message-box is-hidden"></div>
+            </article>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-inner">
+            <div>
+                <strong>E-LEARN FRONT</strong>
+                <div class="muted">General contact and support desk.</div>
+            </div>
+            <div class="header-nav">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="admin-login.html">Admin</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

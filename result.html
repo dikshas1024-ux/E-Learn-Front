@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Result Summary | E-LEARN FRONT</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/data.js" defer></script>
+    <script src="js/app.js" defer></script>
+</head>
+<body data-page="result" data-root=".">
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="dashboard.html" class="brand">
+                <span class="brand-mark">EL</span>
+                <span>E-LEARN FRONT</span>
+            </a>
+            <nav class="header-nav">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+            <div class="header-actions">
+                <button class="ghost-button" type="button" data-action="logout-student" data-auth-role="student">Logout</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="page-shell">
+        <section class="page-section result-layout">
+            <div class="stack-lg">
+                <article class="panel stack-md">
+                    <span class="eyebrow">Result Summary</span>
+                    <h1 class="title-lg"><span id="resultStudentName">Student</span>, your result for <span id="resultSubjectTitle">Subject</span> is available.</h1>
+                    <p class="lead"><span id="resultCourseTitle">Course</span> | Score <strong id="resultScore">0/10</strong> | Percentage <strong id="resultPercentage">0%</strong></p>
+                    <div class="stats-row">
+                        <div class="mini-stat">
+                            <strong>Performance Band</strong>
+                            <span class="muted" id="resultBand"></span>
+                        </div>
+                        <div class="mini-stat">
+                            <strong>Rank</strong>
+                            <span class="muted" id="resultRank"></span>
+                        </div>
+                    </div>
+                    <p class="muted" id="resultSummary"></p>
+                    <p class="muted">Submission Note: <span id="resultReason"></span></p>
+                    <div class="inline-actions">
+                        <a class="ghost-button" href="dashboard.html">Back to Dashboard</a>
+                        <a class="button" id="retakeQuiz" href="#">Retake Quiz</a>
+                    </div>
+                </article>
+
+                <section class="panel stack-lg">
+                    <div class="divider-label">Score Snapshot</div>
+                    <div id="resultMetricGrid" class="metric-grid"></div>
+                    <div id="analysisBars" class="stack-md"></div>
+                    <div class="divider-label">Difficulty Analysis</div>
+                    <div id="difficultyBreakdown" class="metric-grid"></div>
+                </section>
+
+                <section class="panel stack-lg">
+                    <div class="divider-label">Wrong Answer Explanation</div>
+                    <div id="wrongAnswerReview" class="stack-md"></div>
+                </section>
+            </div>
+
+            <div class="stack-lg">
+                <section class="panel stack-lg">
+                    <div class="divider-label">Subject Leaderboard</div>
+                    <div id="subjectLeaderboard" class="leaderboard-list"></div>
+                </section>
+
+                <section class="panel stack-lg">
+                    <div class="divider-label">Best Subjects</div>
+                    <div id="resultBestSubjects" class="simple-list"></div>
+                    <div class="divider-label">Weak Subjects</div>
+                    <div id="resultWeakSubjects" class="simple-list"></div>
+                </section>
+
+                <section class="panel stack-lg">
+                    <div class="divider-label">Performance Bands</div>
+                    <div id="performanceBands" class="band-grid"></div>
+                </section>
+
+                <section class="panel stack-lg">
+                    <div class="divider-label">Certificate</div>
+                    <div class="certificate-preview stack-md">
+                        <span class="eyebrow">E-LEARN FRONT</span>
+                        <h2 class="title-lg">Certificate Preview</h2>
+                        <p class="muted">This certifies that <strong id="certificateStudentName">Student</strong> completed the quiz for <strong id="certificateSubjectTitle">Subject</strong>.</p>
+                        <p class="muted" id="certificateScoreText"></p>
+                    </div>
+                    <button class="button button-block" id="downloadCertificate" type="button">Download Certificate</button>
+                </section>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-inner">
+            <div>
+                <strong>E-LEARN FRONT</strong>
+                <div class="muted">Assessment result and analysis.</div>
+            </div>
+            <div class="header-nav">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="contact.html">Support</a>
+                <a href="about.html">About</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

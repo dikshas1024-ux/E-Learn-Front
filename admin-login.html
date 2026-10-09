@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login | E-LEARN FRONT</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/data.js" defer></script>
+    <script src="js/app.js" defer></script>
+</head>
+<body data-page="admin-login" data-root=".">
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="index.html" class="brand">
+                <span class="brand-mark">EL</span>
+                <span>E-LEARN FRONT</span>
+            </a>
+            <nav class="header-nav">
+                <a href="login.html">Student Login</a>
+                <a href="register.html">Student Register</a>
+                <a href="contact.html">Contact Us</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="page-shell">
+        <section class="page-section auth-layout">
+            <article class="hero-card stack-lg">
+                <span class="eyebrow">Administrator Portal</span>
+                <h1 class="title-lg">Sign in to manage assessments, students, and approvals.</h1>
+                <p class="lead">Authorized administrators can access the control panel for question management, report review, and request handling.</p>
+            </article>
+
+            <article class="auth-card stack-md">
+                <span class="eyebrow">Admin Login</span>
+                <form id="adminLoginForm">
+                    <label class="form-label">Admin Email
+                        <input class="form-input" id="adminLoginEmail" type="email" placeholder="Enter admin email" required>
+                    </label>
+                    <label class="form-label">Password
+                        <input class="form-input" id="adminLoginPassword" type="password" placeholder="Enter admin password" required>
+                    </label>
+                    <button class="button button-block" type="submit">Open Admin Dashboard</button>
+                </form>
+                <div id="adminLoginMessage" class="message-box is-hidden"></div>
+                <p class="form-note">Administrator access is restricted to authorized users.</p>
+            </article>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-inner">
+            <div>
+                <strong>E-LEARN FRONT</strong>
+                <div class="muted">Administrator access portal.</div>
+            </div>
+            <div class="header-nav">
+                <a href="index.html">Home</a>
+                <a href="contact.html">Contact</a>
+                <a href="about.html">About</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

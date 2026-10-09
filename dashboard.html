@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard | E-LEARN FRONT</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/data.js" defer></script>
+    <script src="js/app.js" defer></script>
+</head>
+<body data-page="dashboard" data-root=".">
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="dashboard.html" class="brand">
+                <span class="brand-mark">EL</span>
+                <span>E-LEARN FRONT</span>
+            </a>
+            <nav class="header-nav">
+                <a href="result.html">Latest Result</a>
+                <a href="about.html">About Us</a>
+                <a href="contact.html">Contact Us</a>
+            </nav>
+            <div class="header-actions">
+                <button class="ghost-button" type="button" data-action="logout-student" data-auth-role="student">Logout</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="page-shell">
+        <section class="page-section">
+            <div class="panel stack-lg">
+                <span class="eyebrow">Student Dashboard</span>
+                <div class="hero-grid">
+                    <div class="stack-md">
+                        <h1 class="title-lg">Welcome, <span id="dashboardStudentName">Student</span>.</h1>
+                        <p class="lead">Registered course: <strong id="dashboardStudentCourse">Course</strong>. Select a course, open a subject, and continue with your assessment activity.</p>
+                        <div class="inline-actions">
+                            <button class="button" id="toggleCoursePanel" type="button">Select Course</button>
+                            <a class="ghost-button" href="result.html">Open Latest Result</a>
+                        </div>
+                    </div>
+                    <div class="list-card stack-md">
+                        <span class="eyebrow">Session</span>
+                        <p class="muted">Use this panel to access available subjects, view your results, and track current requests.</p>
+                    </div>
+                </div>
+
+                <div id="courseSlidePanel" class="course-slide-panel">
+                    <div class="course-slide-inner">
+                        <div id="slideCourseList" class="chip-row"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="page-section">
+            <div class="dashboard-layout">
+                <aside class="course-sidebar">
+                    <div class="course-strip stack-md">
+                        <span class="eyebrow">All Courses</span>
+                        <div id="courseSidebar" class="stack-sm"></div>
+                    </div>
+                </aside>
+
+                <div class="stack-lg">
+                    <section class="panel stack-md">
+                        <span class="eyebrow">Selected Course</span>
+                        <h2 class="title-lg" id="selectedCourseTitle">Course Navigator</h2>
+                        <p class="muted" id="selectedCourseSubtitle"></p>
+                        <p class="lead" id="selectedCourseDescription"></p>
+                    </section>
+
+                    <section class="panel stack-md">
+                        <div class="divider-label">3 Available Subjects</div>
+                        <div id="availableSubjects" class="subject-grid"></div>
+                    </section>
+
+                    <section class="panel stack-md">
+                        <div class="divider-label">3 Upcoming Subjects</div>
+                        <div id="upcomingSubjects" class="subject-grid"></div>
+                    </section>
+
+                    <section class="panel stack-md">
+                        <div class="divider-label">Upcoming Videos Notes PDFs</div>
+                        <div id="resourceCards" class="resource-grid"></div>
+                    </section>
+
+                    <section class="panel stack-lg">
+                        <div class="divider-label">Student Report Analysis</div>
+                        <div id="dashboardMetrics" class="metric-grid"></div>
+                        <div class="two-column">
+                            <article class="list-card stack-md">
+                                <h3 class="title-sm">Course Leaderboard</h3>
+                                <div id="courseLeaderboard" class="leaderboard-list"></div>
+                            </article>
+                            <article class="list-card stack-md">
+                                <h3 class="title-sm">Best Subjects</h3>
+                                <div id="bestSubjectList" class="simple-list"></div>
+                            </article>
+                        </div>
+                        <article class="list-card stack-md">
+                            <h3 class="title-sm">Weak Subjects</h3>
+                            <div id="weakSubjectList" class="simple-list"></div>
+                        </article>
+                    </section>
+
+                    <div class="two-column">
+                        <section class="table-card stack-lg">
+                            <div class="stack-sm">
+                                <span class="eyebrow">Reschedule Test</span>
+                                <h3 class="title-md">Choose a day and time slot for admin approval.</h3>
+                            </div>
+                            <form id="rescheduleForm">
+                                <div class="field-grid">
+                                    <label class="form-label">Course
+                                        <select class="form-select" id="rescheduleCourse"></select>
+                                    </label>
+                                    <label class="form-label">Subject
+                                        <select class="form-select" id="rescheduleSubject"></select>
+                                    </label>
+                                    <label class="form-label">Preferred Day
+                                        <select class="form-select" id="rescheduleDay">
+                                            <option value="">Select day</option>
+                                            <option>Monday</option>
+                                            <option>Tuesday</option>
+                                            <option>Wednesday</option>
+                                            <option>Thursday</option>
+                                            <option>Friday</option>
+                                            <option>Saturday</option>
+                                            <option>Sunday</option>
+                                        </select>
+                                    </label>
+                                    <label class="form-label">Preferred Slot
+                                        <select class="form-select" id="rescheduleTime">
+                                            <option value="">Select time slot</option>
+                                            <option>08:00 AM - 09:00 AM</option>
+                                            <option>10:00 AM - 11:00 AM</option>
+                                            <option>12:00 PM - 01:00 PM</option>
+                                            <option>03:00 PM - 04:00 PM</option>
+                                            <option>05:00 PM - 06:00 PM</option>
+                                            <option>07:00 PM - 08:00 PM</option>
+                                        </select>
+                                    </label>
+                                </div>
+                                <label class="form-label">Reason for Reschedule
+                                    <textarea class="form-textarea" id="rescheduleReason" placeholder="Write why you need another test slot."></textarea>
+                                </label>
+                                <button class="button button-block" type="submit">Send Reschedule Request</button>
+                            </form>
+                            <div id="rescheduleMessage" class="message-box is-hidden"></div>
+                            <div class="table-wrapper">
+                                <table class="table">
+                                    <thead>
+                                        <tr>
+                                            <th>Subject</th>
+                                            <th>Day</th>
+                                            <th>Time Slot</th>
+                                            <th>Status</th>
+                                            <th>Reason</th>
+                                            <th>Admin Note</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="rescheduleTableBody"></tbody>
+                                </table>
+                            </div>
+                        </section>
+
+                        <section class="table-card stack-lg">
+                            <div class="stack-sm">
+                                <span class="eyebrow">Help Box</span>
+                                <h3 class="title-md">Raise a support query whenever you need guidance.</h3>
+                            </div>
+                            <form id="helpForm">
+                                <label class="form-label">Help Category
+                                    <select class="form-select" id="helpCategory">
+                                        <option value="">Select category</option>
+                                        <option>Quiz Issue</option>
+                                        <option>Course Guidance</option>
+                                        <option>Technical Problem</option>
+                                        <option>Certificate Request</option>
+                                        <option>Report Clarification</option>
+                                    </select>
+                                </label>
+                                <label class="form-label">Your Query
+                                    <textarea class="form-textarea" id="helpQuery" placeholder="Describe the problem or support needed."></textarea>
+                                </label>
+                                <button class="button button-block" type="submit">Submit Help Ticket</button>
+                            </form>
+                            <div id="helpMessage" class="message-box is-hidden"></div>
+                            <div class="table-wrapper">
+                                <table class="table">
+                                    <thead>
+                                        <tr>
+                                            <th>Category</th>
+                                            <th>Query</th>
+                                            <th>Status</th>
+                                            <th>Resolution</th>
+                                            <th>Raised On</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="helpTableBody"></tbody>
+                                </table>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-inner">
+            <div>
+                <strong>E-LEARN FRONT</strong>
+                <div class="muted">Student dashboard and assessment services.</div>
+            </div>
+            <div class="header-nav">
+                <a href="result.html">Results</a>
+                <a href="contact.html">Contact</a>
+                <a href="about.html">About</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

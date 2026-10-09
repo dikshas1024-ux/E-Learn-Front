@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration | E-LEARN FRONT</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/data.js" defer></script>
+    <script src="js/app.js" defer></script>
+</head>
+<body data-page="student-register" data-root=".">
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="index.html" class="brand">
+                <span class="brand-mark">EL</span>
+                <span>E-LEARN FRONT</span>
+            </a>
+            <nav class="header-nav">
+                <a href="login.html">Student Login</a>
+                <a href="about.html">About Us</a>
+                <a href="contact.html">Contact Us</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="page-shell">
+        <section class="page-section auth-layout">
+            <article class="hero-card stack-lg">
+                <span class="eyebrow">Student Registration</span>
+                <h1 class="title-lg">Create your student account.</h1>
+                <p class="lead">Register with your basic details and assigned course to access the student portal.</p>
+                <div class="grid-3">
+                    <div class="mini-stat">
+                        <strong>6 Courses</strong>
+                        <span class="muted">11th, 12th, BCA, BBA, MCA, MBA</span>
+                    </div>
+                    <div class="mini-stat">
+                        <strong>36 Subjects</strong>
+                        <span class="muted">3 available and 3 upcoming per course</span>
+                    </div>
+                    <div class="mini-stat">
+                        <strong>Secure Quizzes</strong>
+                        <span class="muted">Timer, palette, results, and analysis</span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="auth-card stack-md">
+                <span class="eyebrow">Student Registration</span>
+                <form id="registerForm">
+                    <label class="form-label">Full Name
+                        <input class="form-input" id="registerName" type="text" placeholder="Enter your full name" required>
+                    </label>
+                    <label class="form-label">Email Address
+                        <input class="form-input" id="registerEmail" type="email" placeholder="student@example.com" required>
+                    </label>
+                    <label class="form-label">Password
+                        <input class="form-input" id="registerPassword" type="password" placeholder="Create a password" required>
+                    </label>
+                    <label class="form-label">Confirm Password
+                        <input class="form-input" id="registerConfirmPassword" type="password" placeholder="Repeat the password" required>
+                    </label>
+                    <label class="form-label">Select Course
+                        <select class="form-select" id="registerCourse" required></select>
+                    </label>
+                    <button class="button button-block" type="submit">Create Student Account</button>
+                </form>
+                <div id="registerMessage" class="message-box is-hidden"></div>
+                <p class="form-note">Already registered? <a class="inline-link" href="login.html">Log in here</a>.</p>
+            </article>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-inner">
+            <div>
+                <strong>E-LEARN FRONT</strong>
+                <div class="muted">Student registration portal.</div>
+            </div>
+            <div class="header-nav">
+                <a href="login.html">Login</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
