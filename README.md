@@ -1,7 +1,7 @@
 # E-Learn Front
 
 ## Project Overview
-E-Learn Front is an online examination and quiz system that allows users to register, log in, attempt timed quizzes, and analyse their results.
+E-Learn Front is a web-based online examination and quiz system that allows students to register, log in, attempt timed quizzes, and view their examination results.
 
 ## Technologies Used
 - HTML
@@ -18,6 +18,13 @@ E-Learn Front is an online examination and quiz system that allows users to regi
 - Quiz Navigation and Submission
 - Result Analysis
 
+## Project Structure
+- `admin/` – Admin-related files
+- `css/` – Stylesheets
+- `js/` – JavaScript files
+- `php/` – Backend PHP files
+- HTML files – Website pages and user interfaces
+
 ## Installation and Setup
 1. Install XAMPP on your computer.
 2. Place the project folder inside `C:\xampp\htdocs\`.
@@ -29,4 +36,6 @@ E-Learn Front is an online examination and quiz system that allows users to regi
 This academic project demonstrates the development of an online examination system using frontend technologies and PHP/MySQL.
 
 ## Author
-Developed as a BCA academic project.
+**Diksha Shivasharan**
+
+GitHub: https://github.com/dikshas1024-ux
